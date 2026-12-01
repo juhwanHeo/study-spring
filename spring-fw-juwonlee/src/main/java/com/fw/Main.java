@@ -1,11 +1,10 @@
 package com.fw;
 
-import com.fw.week10.AppConfig;
-import com.fw.week10.ResourceService;
+import com.fw.week11.AppConfig;
+import com.fw.week11.OrderService;
+import com.fw.week11.SignupService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-import java.nio.file.Path;
 
 @Slf4j
 public class Main {
@@ -14,17 +13,15 @@ public class Main {
         log.info("Hello World");
 
         try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class)) {
-            ResourceService resourceService = context.getBean(ResourceService.class);
+            SignupService signupService = context.getBean(SignupService.class);
+            signupService.signup("홍길동", "20");
+            signupService.signup(" ", "13");
+            signupService.signup("홍길동", "abc");
 
-            resourceService.printResource(context.getResource("classpath:sample.txt"));
-
-            String fileLocation = Path.of("src/main/java/com/fw/week10/sample.txt")
-                    .toAbsolutePath()
-                    .toUri()
-                    .toString();
-            resourceService.printResource(context.getResource(fileLocation));
-
-            resourceService.printResource(context.getResource("classpath:missing-sample.txt"));
+            OrderService orderService = context.getBean(OrderService.class);
+            orderService.order(" book-001 ", "2026/10/25");
+            orderService.order(" ", "2026/10/25");
+            orderService.order("book-001", "2026/02/30");
         }
     }
 }
